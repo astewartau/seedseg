@@ -82,6 +82,8 @@ def panel(ax, root, probs, cands, sid, z=None, fn_refs=(), title=''):
     ax.set_title(title, fontsize=9)
     sb = 10.0 / zoom[0]  # 10 mm scale bar
     ax.plot([x1 - 4 - sb, x1 - 4], [y0 + 5, y0 + 5], color='white', lw=2, path_effects=HALO)
+    ax.annotate('10 mm', (x1 - 4 - sb / 2, y0 + 5), xytext=(0, 3), textcoords='offset points', ha='center',
+                va='bottom', color='white', fontsize=8, fontweight='bold', path_effects=HALO_TXT)
 
 
 def main():

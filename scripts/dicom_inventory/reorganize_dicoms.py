@@ -21,10 +21,10 @@ import pydicom
 # ============================================================
 # Configuration
 # ============================================================
-INVENTORY_CSV = "/home/uqaste15/data/2024-prostate/prostate_dicom_inventory.csv"
+INVENTORY_CSV = "/scratch/user/uqaste15/2024-prostate/prostate_dicom_inventory.csv"
 OUTPUT_DIR = "/QRISdata/Q0748/data/prostate-dicoms-organized"
 SUMMARY_CSV = os.path.join(OUTPUT_DIR, "subject_summary.csv")
-STAGING_DIR = "/home/uqaste15/data/2024-prostate/tmp-staging"
+STAGING_DIR = "/scratch/user/uqaste15/2024-prostate/tmp-staging"
 
 # Skip non-prostate subjects
 SKIP_SUBJECTS = {'O02', 'O01'}  # liver, CEST brain
@@ -102,7 +102,7 @@ FOLDER_PATHS = {
     "2023-Prostate-Drop-Folder2": "/QRISdata/Q0748/data/2023-Prostate-Drop-Folder2",
     "2025-Prostate-Drop-Folder": "/QRISdata/Q0748/data/2025-Prostate-Drop-Folder",
     "2026-Prostate-Drop-Folder": "/QRISdata/Q0748/data/2026-Prostate-Drop-Folder",
-    "data/test/dicoms": "/home/uqaste15/data/2024-prostate/data/test/dicoms",
+    "data/test/dicoms": "/scratch/user/uqaste15/2024-prostate/data/test/dicoms",
 }
 
 # ============================================================

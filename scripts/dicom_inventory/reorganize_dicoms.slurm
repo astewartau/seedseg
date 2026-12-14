@@ -7,7 +7,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=08:00:00
 #SBATCH --account=a_ai_collab
-#SBATCH --output=/home/uqaste15/data/2024-prostate/logs/reorganize_%j.out
+#SBATCH --output=/scratch/user/uqaste15/2024-prostate/logs/reorganize_%j.out
 
 export PYTHONUNBUFFERED=1
 
@@ -19,7 +19,7 @@ conda activate prostate39
 echo "Python: $(which python)"
 echo "Starting reorganization at $(date)"
 
-cd /home/uqaste15/data/2024-prostate
+cd /scratch/user/uqaste15/2024-prostate
 python scripts/dicom_inventory/reorganize_dicoms.py
 
 echo "Finished at $(date)"

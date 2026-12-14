@@ -9,8 +9,8 @@
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00
 #SBATCH --account=a_ai_collab
-#SBATCH --output=/scratch/user/uqaste15/prostate-v2/logs/nnunet_prep_%j.out
-#SBATCH --error=/scratch/user/uqaste15/prostate-v2/logs/nnunet_prep_%j.err
+#SBATCH --output=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/nnunet_prep_%j.out
+#SBATCH --error=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/nnunet_prep_%j.err
 set -euo pipefail
 : "${DATASET:?set DATASET=<id>}"
 source /scratch/user/uqaste15/src/seedseg-nnunet/scripts/nnunet/env.sh

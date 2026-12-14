@@ -10,8 +10,8 @@
 #SBATCH --mem=64G
 #SBATCH --time=06:00:00
 #SBATCH --account=a_ai_collab
-#SBATCH --output=/scratch/user/uqaste15/prostate-v2/logs/nnunet_predfresh_%A_%a.out
-#SBATCH --error=/scratch/user/uqaste15/prostate-v2/logs/nnunet_predfresh_%A_%a.err
+#SBATCH --output=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/nnunet_predfresh_%A_%a.out
+#SBATCH --error=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/nnunet_predfresh_%A_%a.err
 set -euo pipefail
 : "${DATASET:?}" "${IN:?}" "${OUT:?}"
 FOLD=${SLURM_ARRAY_TASK_ID:-0}

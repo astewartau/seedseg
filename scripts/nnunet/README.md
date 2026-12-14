@@ -2,10 +2,10 @@
 
 nnU-Net v2 (`nnunetv2` 2.8.1, PyTorch 2.6.0 + CUDA 12.4, Python 3.11; conda env
 `seedseg-nnunet`) trained on the prepared v2 data in
-`/scratch/user/uqaste15/prostate-v2/` (images `images/{sid}.nii`, labels
+`/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/` (images `images/{sid}.nii`, labels
 `labels/{variant}/{sid}.nii.gz`, classes 0 background / 1 marker / 2 prostate).
-nnU-Net folders: `/scratch/user/uqaste15/prostate-v2/nnunet/nnUNet_{raw,preprocessed,results}`.
-Logs: `/scratch/user/uqaste15/prostate-v2/logs/`.
+nnU-Net folders: `/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/nnunet/nnUNet_{raw,preprocessed,results}`.
+Logs: `/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/`.
 
 ## Scripts
 

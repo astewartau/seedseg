@@ -3,7 +3,7 @@ You are a scheduled end-of-run check for the SeedSeg v2 prostate project. Read `
 Trigger: the training arrays for dataset **511** (corrected labels, the main result) and **501** (original labels) have ended. That could mean finished, failed or cancelled. Tasks:
 1. **Verify training:** for every fold 0–4 of 511 and 501, check that `checkpoint_final.pth` exists and the job ended COMPLETED. For a failed or timed-out fold, find the cause in its log and resubmit once (see rules).
 2. **Verify exports:** if all folds are complete, the probability-export jobs (see `V2_PLAN.md`) should have started automatically; wait for them if they are still running. If an export didn't run or failed, run it with `predict.slurm` as the plan describes. Then check that every subject has a marker-probability map, and spot-check one map for orientation against its image and label. The export script prints a warning on argmax/seg mismatch; look for it in the log.
-3. **Evaluate:** run `scripts/evaluation/evaluate_detections.py` against the corrected references for both 511 and 501 (all 127 subjects, plus the 25 temporal test subjects in `/scratch/user/uqaste15/prostate-v2/eval/test25.txt`), and also each single fold's model where available. Then run the re-ranker on the 511 out-of-fold candidates and evaluate it with `--rescore`. Use the Python environment noted in the plan.
+3. **Evaluate:** run `scripts/evaluation/evaluate_detections.py` against the corrected references for both 511 and 501 (all 127 subjects, plus the 25 temporal test subjects in `/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/eval/test25.txt`), and also each single fold's model where available. Then run the re-ranker on the 511 out-of-fold candidates and evaluate it with `--rescore`. Use the Python environment noted in the plan.
 4. **Write up:** add a results table to `V2_PLAN.md` comparing these against the released-model baseline already in the plan:
    - 511 vs 501 (the effect of the label fix), with confidence intervals;
    - the re-ranker;
@@ -14,7 +14,7 @@ Trigger: the training arrays for dataset **511** (corrected labels, the main res
 
 ## Rules for this unattended check (agreed with Ashley, 2026-10-16)
 - **Allowed:**
-  - inspect jobs and logs (`squeue`, `sacct`, `scontrol`, the files under `/scratch/user/uqaste15/prostate-v2/logs/`);
+  - inspect jobs and logs (`squeue`, `sacct`, `scontrol`, the files under `/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/`);
   - resubmit or cancel **this project's own** nnU-Net/export/claude-check Slurm jobs;
   - edit files and run scripts in the SeedSeg worktrees under `/scratch/user/uqaste15/src/seedseg*`;
   - commit locally;

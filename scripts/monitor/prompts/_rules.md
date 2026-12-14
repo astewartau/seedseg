@@ -1,6 +1,6 @@
 ## Rules for this unattended check (agreed with Ashley, 2026-10-16)
 - **Allowed:**
-  - inspect jobs and logs (`squeue`, `sacct`, `scontrol`, the files under `/scratch/user/uqaste15/prostate-v2/logs/`);
+  - inspect jobs and logs (`squeue`, `sacct`, `scontrol`, the files under `/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/`);
   - resubmit or cancel **this project's own** nnU-Net/export/claude-check Slurm jobs;
   - edit files and run scripts in the SeedSeg worktrees under `/scratch/user/uqaste15/src/seedseg*`;
   - commit locally;

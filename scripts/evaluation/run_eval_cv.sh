@@ -2,7 +2,7 @@
 # usage: run_eval.sh <id> <oof dir>   (evaluates all127, test25, and each fold's held-out subjects)
 set -e
 id=$1; oof=$2
-P=/scratch/user/uqaste15/prostate-v2; E=$P/eval; R=$E/results; S=/scratch/user/uqaste15/src/seedseg/scripts
+P=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2; E=$P/eval; R=$E/results; S=/scratch/user/uqaste15/src/seedseg/scripts
 mkdir -p $E/folds_$id
 python3 -c "
 import json,sys; d=json.load(open('$oof/oof_folds.json'))

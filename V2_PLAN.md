@@ -85,7 +85,7 @@ Ashley items below are resolved as follows:
   equals original blob count). **I have not regenerated anything**, because that would overwrite
   `labels/original_sphere`, the 521 raw/preprocessed data and the 521 models. To rerun the
   arm (about 40 GPU-h, the same design), move the old 521 results aside, then run:
-  `python scripts/labels/make_original_sphere.py /scratch/user/uqaste15/prostate-v2`, reconvert/preprocess
+  `python scripts/labels/make_original_sphere.py /scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2`, reconvert/preprocess
   521 (`scripts/nnunet/`, as for the other arms), retrain and export. Alternatively drop the arm: 511 vs 501
   already brackets the label-fix effect, and it was not significant.
 - **The 3× 250-epoch 511 repeats were never submitted** (no `nnUNet_results_r*`, no such sacct jobs),
@@ -534,7 +534,7 @@ Test 25: average 70/74 with 4 FP; constellation 68/74 with 1 FP; constellation p
 
 ## Locations
 
-- Data root: `/scratch/user/uqaste15/prostate-v2/`
+- Data root: `/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/`
   - `images/{sid}.nii`: N4-corrected T1 (symlinks into `raw/`).
   - `labels/{original,corrected,original_sphere}/{sid}.nii.gz`: labels (0 background, 1 marker, 2 prostate).
   - `labelfix/`: derived positions (`markers/`), refinement records (`refined/`), QC pages (`qc/`), CSVs.
@@ -560,7 +560,7 @@ Test 25: average 70/74 with 4 FP; constellation 68/74 with 1 FP; constellation p
 ```bash
 squeue -u uqaste15                       # what's still queued or running
 sacct -u uqaste15 -S 2026-10-16 --format=JobID,JobName%20,State,Elapsed | grep nnunet
-ls /scratch/user/uqaste15/prostate-v2/nnunet/nnUNet_results/*/*/fold_*/checkpoint_final.pth
+ls /scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/nnunet/nnUNet_results/*/*/fold_*/checkpoint_final.pth
 ```
 
 When all 5 folds of a dataset have `checkpoint_final.pth`:
@@ -573,7 +573,7 @@ When all 5 folds of a dataset have `checkpoint_final.pth`:
    `cd /scratch/user/uqaste15/src/seedseg-nnunet && sbatch --export=ALL,DATASET=<id> scripts/nnunet/predict.slurm`.
    This writes per-subject probability maps from the held-out folds; see `scripts/nnunet/README.md`.
 2. Evaluate against the corrected references (for every arm):
-   `python scripts/evaluation/evaluate_detections.py --probs <marker_prob dir> --root /scratch/user/uqaste15/prostate-v2 --subjects /scratch/user/uqaste15/prostate-v2/subjects.txt --out <prefix>`
+   `python scripts/evaluation/evaluate_detections.py --probs <marker_prob dir> --root /scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2 --subjects /scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/subjects.txt --out <prefix>`
    The `--probs` directory must contain `{sid}.nii.gz` marker-class probabilities.
    `export_probs.py` writes `{sid}_marker_prob.nii.gz`, so symlink or rename those first.
 3. Re-ranker on the out-of-fold candidates:

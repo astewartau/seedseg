@@ -2,7 +2,7 @@ You are a scheduled mid-run health check for the SeedSeg v2 prostate project. Re
 
 Task: the main nnU-Net run (dataset 511, corrected labels) started a few hours ago (fold 0 is about halfway; other folds may still be queued behind the 4-GPU limit). Check that training is healthy across all running nnU-Net datasets (501, 511, 512, 513, 521):
 - job states (`sacct` / `squeue`);
-- errors in `/scratch/user/uqaste15/prostate-v2/logs/nnunet_train_*`;
+- errors in `/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/nnunet_train_*`;
 - for each running fold, the training log under `nnUNet_results/<dataset>/*/fold_*/training_log_*.txt`: epochs completed, epoch time, train and validation loss falling, pseudo-Dice for the marker class rising, no NaNs.
 
 Also check whether the GPU smoke test (29913696) ran and what its epoch time was. From the measured epoch times, update the ETAs in `V2_PLAN.md`.
@@ -11,7 +11,7 @@ This is a light check. If everything is healthy, update the plan and notify; don
 
 ## Rules for this unattended check (agreed with Ashley, 2026-10-16)
 - **Allowed:**
-  - inspect jobs and logs (`squeue`, `sacct`, `scontrol`, the files under `/scratch/user/uqaste15/prostate-v2/logs/`);
+  - inspect jobs and logs (`squeue`, `sacct`, `scontrol`, the files under `/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/`);
   - resubmit or cancel **this project's own** nnU-Net/export/claude-check Slurm jobs;
   - edit files and run scripts in the SeedSeg worktrees under `/scratch/user/uqaste15/src/seedseg*`;
   - commit locally;

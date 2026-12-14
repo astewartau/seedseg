@@ -4,7 +4,7 @@
 # Incremental (rsync), never deletes anything on the RDM; re-run any time (e.g. after new models).
 # Large regenerable intermediates are deliberately not copied; README.md says how to rebuild them.
 set -euo pipefail
-R=/scratch/user/uqaste15/prostate-v2
+R=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2
 SRC=/scratch/user/uqaste15/src
 REPO=$SRC/seedseg
 DEST=${DEST:-/QRISdata/Q0748/data/prostate/v2}

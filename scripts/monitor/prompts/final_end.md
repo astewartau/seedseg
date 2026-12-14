@@ -13,7 +13,7 @@ Trigger: the training arrays for datasets **512** (corrected labels, temporal sp
    - use `scripts/evaluation/compare_arms.py` for paired comparisons and miss categories.
 2b. **Repeat 250-epoch runs of 511**, if Ashley submitted them:
    - they are `TRAINER=nnUNetTrainer_250epochs` with `RESULTS_TAG=r1/r2/r3`, so their results are in `nnUNet_results_r*` and `predictions_r*`;
-   - check with `sacct` (job name nnunet-train) and `ls /scratch/user/uqaste15/prostate-v2/nnunet/nnUNet_results_r*/*/*/fold_*/checkpoint_final.pth`;
+   - check with `sacct` (job name nnunet-train) and `ls /scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/nnunet/nnUNet_results_r*/*/*/fold_*/checkpoint_final.pth`;
    - if all 3×5 folds and their exports are done, evaluate:
      - each run alone;
      - the average of the 3 runs' out-of-fold maps (same splits, so still out-of-fold);
@@ -40,7 +40,7 @@ Trigger: the training arrays for datasets **512** (corrected labels, temporal sp
 
 ## Rules for this unattended check (agreed with Ashley, 2026-10-16)
 - **Allowed:**
-  - inspect jobs and logs (`squeue`, `sacct`, `scontrol`, the files under `/scratch/user/uqaste15/prostate-v2/logs/`);
+  - inspect jobs and logs (`squeue`, `sacct`, `scontrol`, the files under `/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/`);
   - resubmit or cancel **this project's own** nnU-Net/export/claude-check Slurm jobs;
   - edit files and run scripts in the SeedSeg worktrees under `/scratch/user/uqaste15/src/seedseg*`;
   - commit locally;

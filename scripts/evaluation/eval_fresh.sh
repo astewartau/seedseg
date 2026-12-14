@@ -4,7 +4,7 @@
 # usage: eval_fresh.sh <arm id> <study OOF dir> <study constellation cache>
 set -e
 id=$1; soof=$2; scache=$3
-F=/scratch/user/uqaste15/prostate-v2/fresh; S=/scratch/user/uqaste15/src/seedseg/scripts; R=$F/pred
+F=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/fresh; S=/scratch/user/uqaste15/src/seedseg/scripts; R=$F/pred
 ev() { python3 $S/evaluation/evaluate_detections.py --probs $1 --root $F --subjects $F/subjects_fresh.txt --out $2 "${@:3}"; }
 for f in 0 1 2 3 4; do
   d=$R/${id}_fold$f/probs; m=$R/${id}_fold$f/mprob; mkdir -p $m

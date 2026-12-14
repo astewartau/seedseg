@@ -2,7 +2,7 @@
 
 This folder holds everything from the v2 revision of SeedSeg (preprint bioRxiv 10.64898/2026.06.18.733061):
 data, reference labels, trained models, predictions, evaluation results, code and documentation.
-It is kept in sync from the working copy on Bunya scratch (`/scratch/user/uqaste15/prostate-v2/`) by
+It is kept in sync from the working copy on Bunya scratch (`/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/`) by
 `scripts/backup_v2_to_rdm.sh` (in the code bundle). That sync is incremental and never deletes anything here.
 
 **Start with `docs/V2_PLAN.md`** (design, decisions, all results, status) and `docs/METHODS_V2.md` (methods draft).

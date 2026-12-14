@@ -17,7 +17,7 @@ import pydicom
 # ============================================================
 # Configuration
 # ============================================================
-OUTPUT_CSV = "/home/uqaste15/data/2024-prostate/prostate_dicom_inventory.csv"
+OUTPUT_CSV = "/scratch/user/uqaste15/2024-prostate/prostate_dicom_inventory.csv"
 
 # All zip data sources: (source_folder, zip_file, structure_type)
 # structure_type:
@@ -78,13 +78,13 @@ for fname in sorted(os.listdir(df26)):
     SOURCES.append((df26, fname, "scan_day"))
 
 # --- Also scan existing test DICOMs on disk ---
-LOCAL_TEST_DICOMS = "/home/uqaste15/data/2024-prostate/data/test/dicoms"
+LOCAL_TEST_DICOMS = "/scratch/user/uqaste15/2024-prostate/data/test/dicoms"
 
 # ============================================================
 # Load train/test split info
 # ============================================================
-train_dir = "/home/uqaste15/data/2024-prostate/data/train"
-test_dicom_dir = "/home/uqaste15/data/2024-prostate/data/test/dicoms"
+train_dir = "/scratch/user/uqaste15/2024-prostate/data/train"
+test_dicom_dir = "/scratch/user/uqaste15/2024-prostate/data/test/dicoms"
 
 train_subjects = set()
 for d in os.listdir(train_dir):

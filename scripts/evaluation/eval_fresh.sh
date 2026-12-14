@@ -6,7 +6,7 @@ set -e
 SCR=${SCR:-/scratch/user/uqaste15}
 PY=$SCR/projects/prostate/env/seedseg-train/bin/python   # envs/seedseg-train.lock.txt
 id=$1; soof=$2; scache=$3
-F=$SCR/projects/prostate/v2/fresh; S=${SEEDSEG_REPO:-$HOME/code/seedseg}/scripts; R=$F/pred
+F=$SCR/projects/prostate/work/2026-10-16-seedseg-v2/fresh; S=${SEEDSEG_REPO:-$HOME/code/seedseg}/scripts; R=$F/pred
 ev() { $PY $S/evaluation/evaluate_detections.py --probs $1 --root $F --subjects $F/subjects_fresh.txt --out $2 "${@:3}"; }
 for f in 0 1 2 3 4; do
   d=$R/${id}_fold$f/probs; m=$R/${id}_fold$f/mprob; mkdir -p $m

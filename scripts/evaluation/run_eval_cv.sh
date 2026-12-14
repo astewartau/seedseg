@@ -4,7 +4,7 @@ set -e
 SCR=${SCR:-/scratch/user/uqaste15}
 PY=$SCR/projects/prostate/env/seedseg-train/bin/python   # envs/seedseg-train.lock.txt
 id=$1; oof=$2
-P=$SCR/projects/prostate/v2; E=$P/eval; R=$E/results; S=${SEEDSEG_REPO:-$HOME/code/seedseg}/scripts
+P=$SCR/projects/prostate/work/2026-10-16-seedseg-v2; E=$P/eval; R=$E/results; S=${SEEDSEG_REPO:-$HOME/code/seedseg}/scripts
 mkdir -p $E/folds_$id
 $PY -c "
 import json,sys; d=json.load(open('$oof/oof_folds.json'))

@@ -170,6 +170,6 @@ $PY scripts/synth/figures.py --variant ncoilvar
 $PY scripts/synth/test_physics.py
 ```
 
-Outputs go to `$SCR/projects/prostate/v2/synthetic/{variant}/{images,labels,params}/{sid}_syn{k}.*`.
+Outputs go to `$SCR/projects/prostate/work/2026-10-16-seedseg-v2/synthetic/{variant}/{images,labels,params}/{sid}_syn{k}.*`.
 The JSON holds every parameter needed to regenerate the case: positions, axes, Δχ,
 distractor geometry, acquisition, grid, noise, seed and git revision.

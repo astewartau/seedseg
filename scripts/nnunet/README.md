@@ -12,7 +12,7 @@ Logs: `<root>/logs/`.
 
 | File | Purpose |
 |---|---|
-| `env.sh` | Puts `seedseg-train` first on `PATH`, sets `nnUNet_raw/_preprocessed/_results` (under `$SCR/projects/prostate/v2/nnunet`) and `SEEDSEG_REPO` (default `~/code/seedseg`). |
+| `env.sh` | Puts `seedseg-train` first on `PATH`, sets `nnUNet_raw/_preprocessed/_results` (under `$SCR/projects/prostate/work/2026-10-16-seedseg-v2/nnunet`) and `SEEDSEG_REPO` (default `~/code/seedseg`). |
 | `convert.py` | Builds a raw dataset for a label variant and design; writes `dataset.json` and a fixed `splits_final.json` (also copied to `nnUNet_preprocessed` and `splits/`). `--synthetic` adds `synthetic/{variant}/` cases. |
 | `splits/folds_{cvall,temporal}_seed0.json` | Fold assignment of real subjects, generated once (seed 0) and shared by all label variants. |
 | `preprocess.slurm` | `nnUNetv2_plan_and_preprocess -pl nnUNetPlannerResEncM -c 3d_fullres` (CPU, `general`). |

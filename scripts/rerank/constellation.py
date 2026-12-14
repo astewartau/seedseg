@@ -37,7 +37,7 @@ from scipy.stats import gaussian_kde
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'evaluation'))
 from evaluate_detections import candidates as find_candidates, clopper_pearson  # noqa: E402
 
-P = '/scratch/user/uqaste15/projects/prostate/v2'
+P = '/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2'
 OOF = P + '/nnunet/predictions/Dataset511_SeedSegCvAll_corrected/nnUNetTrainer__nnUNetResEncUNetMPlans/oof'
 LAMS = [0.0, 0.1, 0.25, 0.5, 1.0, 2.0, 4.0]
 

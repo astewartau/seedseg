@@ -10,7 +10,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=01:00:00
 #SBATCH --account=a_ai_collab
-#SBATCH --output=/scratch/user/uqaste15/projects/prostate/v2/deploy/logs/%x_%A_%a.out
+#SBATCH --output=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/deploy/logs/%x_%A_%a.out
 set -euo pipefail
 : "${MODELS:?}" "${INT8:?}" "${INPUTS:?}" "${SUBJECTS:?}" "${OUT:?}"
 F=${SLURM_ARRAY_TASK_ID:-0}

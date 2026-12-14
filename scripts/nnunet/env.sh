@@ -2,7 +2,7 @@
 # The env is a uv venv built from envs/seedseg-train.lock.txt (see envs/README.md).
 SCR=${SCR:-/scratch/user/uqaste15}
 export PATH=$SCR/projects/prostate/env/seedseg-train/bin:$PATH
-export NNUNET_BASE=$SCR/projects/prostate/v2/nnunet
+export NNUNET_BASE=$SCR/projects/prostate/work/2026-10-16-seedseg-v2/nnunet
 export nnUNet_raw=$NNUNET_BASE/nnUNet_raw
 export nnUNet_preprocessed=$NNUNET_BASE/nnUNet_preprocessed
 # RESULTS_TAG=<tag> keeps repeat runs of the same trainer apart (nnUNet_results_<tag>, predictions_<tag>)

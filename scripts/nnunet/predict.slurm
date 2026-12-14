@@ -16,8 +16,8 @@
 #SBATCH --mem=64G
 #SBATCH --time=04:00:00
 #SBATCH --account=a_ai_collab
-#SBATCH --output=/scratch/user/uqaste15/projects/prostate/v2/logs/nnunet_pred_%j.out
-#SBATCH --error=/scratch/user/uqaste15/projects/prostate/v2/logs/nnunet_pred_%j.err
+#SBATCH --output=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/nnunet_pred_%j.out
+#SBATCH --error=/scratch/user/uqaste15/projects/prostate/work/2026-10-16-seedseg-v2/logs/nnunet_pred_%j.err
 set -euo pipefail
 : "${DATASET:?set DATASET=<id>}"
 TRAINER=${TRAINER:-nnUNetTrainer}
